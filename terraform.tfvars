@@ -2,7 +2,7 @@
 folder_id = "<идентификатор_каталога>"
 
 // List of Yandex Cloud availability zones for deploying NAT instances
-// Specify your own zones, e.g. ["ru-central1-a", "ru-central1-b"]
+// Specify your own zones
 yc_availability_zones = [
     "<зона_доступности_1>",
     "<зона_доступности_2>"
