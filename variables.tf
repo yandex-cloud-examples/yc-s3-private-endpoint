@@ -12,18 +12,24 @@ variable "vpc_id" {
 
 variable "yc_availability_zones" {
   type = list(string)
-  description = "List of Yandex Cloud availability zones for deploying NAT instances"
-  default = [
-    "ru-central1-a",
-    "ru-central1-b",
-    "ru-central1-d"
-  ]
+  description = "List of Yandex Cloud availability zones for deploying NAT instances. Must be set by user, e.g. [\"ru-central1-a\", \"ru-central1-b\"]"
+  default = null
+
+  validation {
+    condition     = var.yc_availability_zones != null && length(var.yc_availability_zones) > 0
+    error_message = "Availability zones list must not be empty."
+  }
 }
 
 variable "subnet_prefix_list" {
   type        = list(string)
-  description = "List of prefixes for NAT instances subnets. One prefix per availability zone in order: ru-central1-a, ru-central1-b, ru-central1-d"
-  default     = ["10.10.1.0/24", "10.10.2.0/24", "10.10.3.0/24"]
+  description = "List of prefixes for NAT instances subnets. One prefix per availability zone, in the same order as yc_availability_zones"
+  default     = null
+
+  validation {
+    condition     = var.subnet_prefix_list != null && length(var.subnet_prefix_list) >= length(coalesce(var.yc_availability_zones, []))
+    error_message = "Provide one subnet prefix per availability zone (subnet_prefix_list length must be equal or greater than yc_availability_zones length)."
+  }
 }
 
 variable "nat_instances_count" {

@@ -24,11 +24,11 @@ While deploying this solution, you will be creating the following components in 
 | `s3-vpc` `*` | Cloud network with resources being connected to Object Storage. |
 | `s3-nlb` | Internal network load balancer accepting traffic to Object Storage. The load balancer accepts TCP traffic with destination port 443 and distributes it across resources (VMs) in a target group. |
 | `s3-nat-group` | Load balancer target group with VMs that have NAT enabled. |
-| `nat-a1-vm`, `nat-a2-vm`, `nat-b1-vm`, `nat-b2-vm` | NAT instances in the `{{ region-id }}-a` and `{{ region-id }}-b` [availability zones](../../overview/concepts/geo-scope.md) for routing traffic to Object Storage and back with translation of IP addresses of traffic sources and targets. | 
+| `nat-a1-vm`, `nat-a2-vm`, `nat-b1-vm`, `nat-b2-vm` | NAT instances in the [availability zones](../../overview/concepts/geo-scope.md) for routing traffic to Object Storage and back with translation of IP addresses of traffic sources and targets. | 
 | `pub-ip-a1`, `pub-ip-a2`, `pub-ip-b1`, `pub-ip-b2` | VM public IP addresses to which the VPC cloud network translates their internal IP addresses. | 
 | `DNS zone and A record` | The internal `storage.yandexcloud.net.` DNS zone in the `s3-vpc` network with a type `A` resource record that maps the `storage.yandexcloud.net` domain name to the IP address of the internal network load balancer. |
 | `s3-bucket-<...>` | Bucket in Object Storage |
-| `s3-subnet-a`, `s3-subnet-b` | Cloud subnets to host NAT instances in the `ru-central1-a` and `ru-central1-b` zones. |
+| `s3-subnet-a`, `s3-subnet-b` | Cloud subnets to host NAT instances. |
 | `test-s3-vm` | Test VM to verify access to Object Storage. |
 | `test-s3-subnet-a` | Cloud subnet to host the test VM. |
 
@@ -127,8 +127,8 @@ By placing the NAT instances in multiple [availability zones](https://yandex.clo
     | --- | --- | --- | --- | --- |
     | `folder_id` | Yes | ID of the folder to host the solution components. | `string` | `b1gentmqf1ve9uc54nfh` |
     | `vpc_id` | - | ID of the cloud network to connect to Object Storage. If skipped, a VPC will be created. | `string` | `enp48c1ndilt42veuw4x` |
-    | `yc_availability_zones` | - | List of the <a href="https://yandex.cloud/docs/overview/concepts/geo-scope"> availability zones</a> for deploying NAT instances  | `list(string)` | `["ru-central1-a", "ru-central1-b"]` |
-    | `subnet_prefix_list` | - | List of prefixes of cloud subnets to host the NAT instances (one subnet in each availability zone from the `yc_availability_zones` list in the following order: `ru-central1-a`, `ru-central1-b`, etc). | `list(string)` | `["10.10.1.0/24", "10.10.2.0/24"]` |
+    | `yc_availability_zones` | - | List of the <a href="https://yandex.cloud/docs/overview/concepts/geo-scope"> availability zones</a> for deploying NAT instances. Must be specified by the user, required parameter. | `list(string)` | - |
+    | `subnet_prefix_list` | - | List of prefixes of cloud subnets to host the NAT instances (one subnet in each availability zone from the `yc_availability_zones` list, in the same order). Must be specified by the user, required parameter. | `list(string)` | - |
     | `nat_instances_count` | - | Number of NAT instances to deploy. We recommend setting an even number to evenly distribute the instances across the availability zones. | `number` | `4` |
     | `bucket_private_access` | - | Only allow bucket access from the public IPs of NAT instances. If `true`, access is limited. To remove the limit, set `false`. | `bool` | `true` |
     | `bucket_console_access` | - | Allow bucket access via the Yandex Cloud management console. If `true`, access is allowed. To deny access, set `false`. This parameter is required if `bucket_private_access` is set to `true`. | `bool` | `true` |

@@ -17,7 +17,7 @@ resource "yandex_vpc_subnet" "nat_vm_subnets" {
 
 // create subnet for test-vm
 resource "yandex_vpc_subnet" "test_subnet" {
-  name           = "test-s3-subnet-a"
+  name           = "test-s3-subnet"
   folder_id      = var.folder_id
   zone           = var.yc_availability_zones[0]
   network_id     = var.vpc_id == null ? yandex_vpc_network.vpc[0].id : var.vpc_id
