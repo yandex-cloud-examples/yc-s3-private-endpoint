@@ -4,7 +4,7 @@ folder_id = "b1gentmqf1ve9uc54nfh"
 // List of Yandex Cloud availability zones for deploying NAT instances
 yc_availability_zones = [
     "ru-central1-a",
-    "ru-central1-b"
+    "ru-central1-d"
 ]
 
 // Number of NAT instances 
