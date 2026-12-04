@@ -71,7 +71,7 @@ resource "yandex_compute_instance" "test_vm" {
   name        = "test-s3-vm"
   hostname    = "test-s3-vm"
   platform_id = "standard-v3"
-  zone        = "ru-central1-a"
+  zone        = var.yc_availability_zones[0]
 
   resources {
     cores  = 2
